@@ -1,0 +1,83 @@
+Advanced Database Management Assignment
+202311605
+
+1. INTRODUCTION
+This project is a simple academic database system developed using PostgreSQL and pgAdmin 4. It is designed to manage students, lecturers, courses, and enrollments in a university environment.
+
+2. OBJECTIVE
+The objective of this system is to:
+- Register students
+- Register lecturers
+- Create courses
+- Enroll students into courses
+- Manage academic data efficiently using SQL
+
+3. DATABASE DESIGN (ER MODEL)
+The system consists of four main tables:
+- Student
+- Lecturer
+- Course
+- Enrollment
+
+Relationships:
+- A lecturer teaches courses
+- A student enrolls in courses
+- Enrollment links students and courses
+
+4. TABLE STRUCTURE
+
+Student:
+- student_id (Primary Key)
+- full_name
+- email
+- department
+
+Lecturer:
+- lecturer_id (Primary Key)
+- full_name
+- email
+- specialization
+
+Course:
+- course_id (Primary Key)
+- course_name
+- credits
+- lecturer_id (Foreign Key)
+
+Enrollment:
+- enrollment_id (Primary Key)
+- student_id (Foreign Key)
+- course_id (Foreign Key)
+- semester
+
+5. IMPLEMENTATION
+The database was implemented using PostgreSQL. Tables were created using SQL CREATE TABLE statements and relationships were enforced using foreign keys.
+
+Sample data was inserted into all tables for testing purposes.
+
+6. SQL QUERIES
+The system supports various SQL operations such as:
+- Selecting all records
+- Filtering data using WHERE
+- Joining tables
+- Aggregation using COUNT and AVG
+- Subqueries
+- Grouping data using GROUP BY
+
+7. QUERY ANALYSIS
+EXPLAIN ANALYZE was used to evaluate query performance and execution plans.
+
+8. INDEXING
+An index was created on the email column of the student table to improve query performance.
+
+Example:
+CREATE INDEX idx_student_email ON student(email);
+
+9. STORAGE MANAGEMENT
+PostgreSQL stores data in disk pages. The database size can be checked using pg_database_size function.
+
+10. BUFFER MANAGEMENT
+Repeated queries execute faster due to caching in PostgreSQL buffer memory.
+
+11. CONCLUSION
+The project demonstrates how PostgreSQL can be used to design and manage a relational database system efficiently for academic purposes.
